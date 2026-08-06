@@ -1,0 +1,525 @@
+{
+  "name": "Automatización de Viáticos",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "solicitud-viaticos",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -48,
+        336
+      ],
+      "id": "379852f2-a596-4a16-b5e1-9299ba81cb6f",
+      "name": "Webhook",
+      "webhookId": "21539822-3967-4282-9fd5-1cbbeaee1a12"
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "solicitudes_viaticos",
+          "mode": "list",
+          "cachedResultName": "solicitudes_viaticos"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "correo": "={{ $json.body.correo }}",
+            "destino": "={{ $json.body.destino }}",
+            "fecha_viaje": "={{ $json.body.fecha_viaje }}",
+            "valor_solicitado": "={{ $json.body.valor_solicitado }}",
+            "estado": "Pendiente",
+            "nombre": "={{$json.body.nombre}}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "correo",
+              "displayName": "correo",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "destino",
+              "displayName": "destino",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha_viaje",
+              "displayName": "fecha_viaje",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "valor_solicitado",
+              "displayName": "valor_solicitado",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha_registro",
+              "displayName": "fecha_registro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        160,
+        336
+      ],
+      "id": "2de19dea-bb2e-4a24-b24a-db52ca9258cf",
+      "name": "Insert rows in a table",
+      "credentials": {
+        "postgres": {
+          "id": "eQICGN0AZa6PtdKb",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$node[\"Webhook\"].json.body.correo}}",
+        "subject": "Solicitud de viáticos recibida",
+        "message": "=Hola {{$node[\"Webhook\"].json.body.nombre}},\n\nTu solicitud de viáticos ha sido registrada correctamente.\n\nDestino: {{$node[\"Webhook\"].json.body.destino}}\nFecha del viaje: {{$node[\"Webhook\"].json.body.fecha_viaje}}\nValor solicitado: ${{$node[\"Webhook\"].json.body.valor_solicitado}}\nEstado: Pendiente\n\nLa solicitud será revisada próximamente.\n\nSaludos,\nSistema de Gestión de Viáticos",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        336
+      ],
+      "id": "ceab293c-f1da-4c6d-9665-a30bb7fd143a",
+      "name": "Send a message",
+      "webhookId": "b8af2c9f-c10d-436d-bc90-1eec0525f4cb",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cNhD3uHcJZv7j8tF",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9d30e0b1-b5f4-4827-b4ce-519211395551",
+              "name": "estado",
+              "value": "Pendiente",
+              "type": "string"
+            },
+            {
+              "id": "6b9a3537-a47f-48cc-8014-1e6720f1564a",
+              "name": "fecha_registro",
+              "value": "={{ $now }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        -144
+      ],
+      "id": "af0421be-fc30-4dc4-af67-f210a774bedb",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9b646667-eb0c-4bed-bd7f-5032a387c151",
+              "leftValue": "={{ $('Webhook1').item.json.body.valor_solicitado }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        -144
+      ],
+      "id": "144e877a-111b-491d-b2f5-af84d3709d56",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Webhook1').item.json.body.destino }}",
+                    "rightValue": "Bogota",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "964e08dd-4a35-41c3-b678-bd7f48dcb63c"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        656,
+        -240
+      ],
+      "id": "edaab8a1-0761-42f6-b370-cf0b3f19be38",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "solicitudes_viaticos",
+          "mode": "list",
+          "cachedResultName": "solicitudes_viaticos"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nombre": "={{ $('Webhook1').item.json.body.nombre }}",
+            "correo": "={{ $('Webhook1').item.json.body.correo }}",
+            "destino": "={{ $('Webhook1').item.json.body.destino }}",
+            "fecha_viaje": "={{ $('Webhook1').item.json.body.fecha_viaje }}",
+            "valor_solicitado": "={{ $('Webhook1').item.json.body.valor_solicitado }}",
+            "estado": "={{ $('Edit Fields').item.json.estado }}",
+            "fecha_registro": "={{ $('Edit Fields').item.json.fecha_registro }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "correo",
+              "displayName": "correo",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "destino",
+              "displayName": "destino",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha_viaje",
+              "displayName": "fecha_viaje",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "valor_solicitado",
+              "displayName": "valor_solicitado",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha_registro",
+              "displayName": "fecha_registro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        896,
+        -304
+      ],
+      "id": "f90eb9e0-66aa-40c9-a6c5-1feae47c93ac",
+      "name": "Insert rows in a table1",
+      "credentials": {
+        "postgres": {
+          "id": "eQICGN0AZa6PtdKb",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook1').item.json.body.correo }}",
+        "subject": "TravelFlow | Solicitud de Viáticos Registrada",
+        "message": "=<!DOCTYPE html>\n<html lang=\"es\">\n\n<head>\n<meta charset=\"UTF-8\">\n\n<style>\n\nbody{\n\n    margin:0;\n    padding:40px;\n    background:#f4f7fb;\n    font-family:Arial,Helvetica,sans-serif;\n\n}\n\n.container{\n\n    max-width:650px;\n    margin:auto;\n    background:white;\n    border-radius:14px;\n    overflow:hidden;\n    box-shadow:0 10px 30px rgba(0,0,0,.08);\n\n}\n\n.header{\n\n    background:#1d4ed8;\n    color:white;\n    text-align:center;\n    padding:35px;\n\n}\n\n.header h1{\n\n    margin:0;\n    font-size:28px;\n\n}\n\n.content{\n\n    padding:35px;\n\n}\n\n.content p{\n\n    color:#555;\n    line-height:28px;\n\n}\n\n.info{\n\n    margin-top:30px;\n    border:1px solid #e5e7eb;\n    border-radius:10px;\n    overflow:hidden;\n\n}\n\n.row{\n\n    display:flex;\n    justify-content:space-between;\n    padding:15px 20px;\n    border-bottom:1px solid #eee;\n\n}\n\n.row:last-child{\n\n    border-bottom:none;\n\n}\n\n.label{\n\n    font-weight:bold;\n    color:#1f2937;\n\n}\n\n.value{\n\n    color:#4b5563;\n\n}\n\n.estado{\n\n    color:#ca8a04;\n    font-weight:bold;\n\n}\n\n.footer{\n\n    text-align:center;\n    font-size:13px;\n    color:#9ca3af;\n    padding:25px;\n\n}\n\n</style>\n\n</head>\n\n<body>\n\n<div class=\"container\">\n\n<div class=\"header\">\n\n<h1>TravelFlow</h1>\n\n<p>Confirmación de Solicitud de Viáticos</p>\n\n</div>\n\n<div class=\"content\">\n\n<p>\n\nHola <strong>{{ $json.nombre }}</strong>,\n\n</p>\n\n<p>\n\nHemos recibido correctamente tu solicitud de viáticos.\nLa información fue registrada en nuestro sistema y será revisada por el área correspondiente.\n\n</p>\n\n<div class=\"info\">\n\n<div class=\"row\">\n\n<span class=\"label\">Nombre</span>\n\n<span class=\"value\">{{ $json.nombre }}</span>\n\n</div>\n\n<div class=\"row\">\n\n<span class=\"label\">Correo</span>\n\n<span class=\"value\">{{ $json.correo }}</span>\n\n</div>\n\n<div class=\"row\">\n\n<span class=\"label\">Destino</span>\n\n<span class=\"value\">{{ $json.destino }}</span>\n\n</div>\n\n<div class=\"row\">\n\n<span class=\"label\">Fecha del viaje</span>\n\n<span class=\"value\">{{ $json.fecha_viaje }}</span>\n\n</div>\n\n<div class=\"row\">\n\n<span class=\"label\">Valor solicitado</span>\n\n<span class=\"value\">$ {{ Number($json.valor_solicitado).toLocaleString('es-CO') }}</span>\n\n</div>\n\n<div class=\"row\">\n\n<span class=\"label\">Estado</span>\n\n<span class=\"estado\">{{ $json.estado }}</span>\n\n</div>\n\n</div>\n\n<p style=\"margin-top:35px;\">\n\nRecibirás una nueva notificación cuando el estado de la solicitud cambie.\n\n</p>\n\n</div>\n\n<div class=\"footer\">\n\nTravelFlow Enterprise<br>\n\nSistema Automatizado de Gestión de Viáticos\n\n</div>\n\n</div>\n\n</body>\n\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1104,
+        -304
+      ],
+      "id": "b1e567ed-89ae-45be-85ee-9acd9619dfa8",
+      "name": "Send a message1",
+      "webhookId": "9ee9c31b-2e4e-4605-87cc-aeaf3451a44c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cNhD3uHcJZv7j8tF",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "solicitud-viaticos",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        32,
+        -144
+      ],
+      "id": "8c188be2-bb6d-4cdd-aa9c-7d06c20364a8",
+      "name": "Webhook1",
+      "webhookId": "4f0d6a86-8022-4684-be4b-1223b34c1f1d"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Insert rows in a table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert rows in a table": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Insert rows in a table1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert rows in a table1": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f63616a8-942b-4e51-ace3-8f0ee9ec659f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "efdd7c0cb5f099ec8c6b87594159847a88f9988fb4c24bd2109894c7c8580498"
+  },
+  "nodeGroups": [],
+  "id": "PzDynYJBr6Cm3Aqj",
+  "tags": []
+}
