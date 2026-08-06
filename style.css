@@ -1,0 +1,743 @@
+/* ==========================================
+   TRAVELFLOW - ENTERPRISE UI
+   ========================================== */
+
+:root{
+
+    --bg:#07111f;
+    --bg-secondary:#0d1b2a;
+
+    --card:rgba(17,25,40,.75);
+
+    --border:rgba(255,255,255,.08);
+
+    --primary:#2563eb;
+    --primary-light:#3b82f6;
+
+    --text:#ffffff;
+    --text-secondary:#aeb8c7;
+
+    --success:#16a34a;
+    --danger:#dc2626;
+
+    --shadow:0 20px 60px rgba(0,0,0,.35);
+
+}
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:"Inter",sans-serif;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    overflow-x:hidden;
+
+}
+
+/* =============================
+        FONDO
+============================= */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at 10% 10%,rgba(37,99,235,.28),transparent 28%),
+    radial-gradient(circle at 90% 20%,rgba(59,130,246,.18),transparent 30%),
+    radial-gradient(circle at 70% 80%,rgba(37,99,235,.20),transparent 30%),
+    linear-gradient(135deg,#07111f,#08192f,#07111f);
+
+    z-index:-1;
+
+}
+
+/* =============================
+        LAYOUT
+============================= */
+
+.layout{
+
+    width:min(1400px,92%);
+
+    min-height:100vh;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:500px 1fr;
+
+    gap:60px;
+
+    align-items:center;
+
+    padding:50px 0;
+
+}
+
+/* =============================
+        SIDEBAR
+============================= */
+
+.sidebar{
+
+    animation:fadeLeft .8s ease;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    margin-bottom:55px;
+
+}
+
+.logo-icon{
+
+    width:64px;
+
+    height:64px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+    box-shadow:0 15px 30px rgba(37,99,235,.35);
+
+}
+
+.logo-icon i{
+
+    font-size:26px;
+
+}
+
+.logo h2{
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+.logo span{
+
+    color:var(--text-secondary);
+
+    font-size:14px;
+
+}
+
+.tag{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    background:rgba(37,99,235,.15);
+
+    color:#8dbdff;
+
+    border:1px solid rgba(37,99,235,.35);
+
+    margin-bottom:25px;
+
+    font-size:14px;
+
+}
+
+.hero h1{
+
+    font-size:54px;
+
+    line-height:1.1;
+
+    margin-bottom:25px;
+
+}
+
+.hero p{
+
+    color:var(--text-secondary);
+
+    line-height:32px;
+
+    font-size:18px;
+
+    margin-bottom:50px;
+
+}
+
+/* =============================
+        STATUS CARDS
+============================= */
+
+.status-grid{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.status-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(18px);
+
+    transition:.35s;
+
+}
+
+.status-card:hover{
+
+    transform:translateX(8px);
+
+    background:rgba(255,255,255,.06);
+
+}
+
+.status-icon{
+
+    width:58px;
+
+    height:58px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:15px;
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+    box-shadow:0 10px 20px rgba(37,99,235,.25);
+
+}
+
+.status-icon i{
+
+    font-size:22px;
+
+}
+
+.status-card h4{
+
+    font-size:18px;
+
+    margin-bottom:4px;
+
+}
+
+.status-card small{
+
+    color:var(--text-secondary);
+
+}
+
+/* =============================
+        ANIMACIONES
+============================= */
+
+@keyframes fadeLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+@keyframes fadeRight{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+/* ==========================================
+        PANEL DERECHO
+========================================== */
+
+.content{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    animation:fadeRight .8s ease;
+
+}
+
+.card{
+
+    width:100%;
+
+    max-width:700px;
+
+    background:rgba(17,25,40,.72);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:28px;
+
+    padding:45px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.card-header{
+
+    margin-bottom:40px;
+
+}
+
+.card-header h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.card-header p{
+
+    color:var(--text-secondary);
+
+    line-height:28px;
+
+}
+
+/* ==========================================
+        FORMULARIO
+========================================== */
+
+form{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.row{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:20px;
+
+}
+
+.form-group{
+
+    margin-bottom:22px;
+
+}
+
+.form-group label{
+
+    display:block;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+    color:#dce7f6;
+
+}
+
+/* ==========================================
+        INPUTS
+========================================== */
+
+.input{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    height:60px;
+
+    padding:0 18px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:16px;
+
+    transition:.30s;
+
+}
+
+.input:hover{
+
+    border-color:#2563eb66;
+
+}
+
+.input:focus-within{
+
+    border-color:#3b82f6;
+
+    box-shadow:
+    0 0 0 4px rgba(37,99,235,.15);
+
+}
+
+.input i{
+
+    color:#60a5fa;
+
+    width:18px;
+
+    text-align:center;
+
+}
+
+.input input,
+.input select{
+
+    flex:1;
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    color:white;
+
+    font-size:15px;
+
+    font-family:inherit;
+
+}
+
+.input input::placeholder{
+
+    color:#7b8799;
+
+}
+
+.input select{
+
+    cursor:pointer;
+
+}
+
+.input select option{
+
+    color:#000;
+
+}
+
+/* ==========================================
+        BOTÓN
+========================================== */
+
+#btnEnviar{
+
+    margin-top:15px;
+
+    height:60px;
+
+    border:none;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #3b82f6
+    );
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+#btnEnviar i{
+
+    margin-right:10px;
+
+}
+
+#btnEnviar:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 18px 35px rgba(37,99,235,.35);
+
+}
+
+#btnEnviar::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:100%;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+
+        120deg,
+
+        transparent,
+
+        rgba(255,255,255,.35),
+
+        transparent
+
+    );
+
+    transition:.6s;
+
+}
+
+#btnEnviar:hover::before{
+
+    left:120%;
+
+}
+
+/* ==========================================
+        MENSAJES
+========================================== */
+
+#mensaje{
+
+    margin-top:25px;
+
+    min-height:24px;
+
+    text-align:center;
+
+    font-weight:600;
+
+}
+
+.success{
+
+    color:#22c55e;
+
+}
+
+.error{
+
+    color:#ef4444;
+
+}
+
+/* ==========================================
+        SCROLL
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#09131f;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:50px;
+
+}
+
+/* ==========================================
+        RESPONSIVE
+========================================== */
+
+@media(max-width:1200px){
+
+    .layout{
+
+        grid-template-columns:1fr;
+
+        gap:40px;
+
+    }
+
+    .sidebar{
+
+        text-align:center;
+
+    }
+
+    .logo{
+
+        justify-content:center;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .card{
+
+        padding:30px;
+
+    }
+
+    .hero h1{
+
+        font-size:40px;
+
+    }
+
+    .row{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .layout{
+
+        width:94%;
+
+    }
+
+    .card{
+
+        padding:22px;
+
+        border-radius:20px;
+
+    }
+
+    .hero h1{
+
+        font-size:32px;
+
+    }
+
+    .card-header h2{
+
+        font-size:28px;
+
+    }
+
+}

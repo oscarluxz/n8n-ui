@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TravelFlow | Gestión de Viáticos</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <main class="layout">
+
+        <!-- =======================
+            PANEL IZQUIERDO
+        ======================== -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-plane-departure"></i>
+                </div>
+
+                <div>
+
+                    <h2>TravelFlow</h2>
+
+                    <span>Enterprise</span>
+
+                </div>
+
+            </div>
+
+            <div class="hero">
+
+                <span class="tag">
+                    Sistema de Gestión
+                </span>
+
+                <h1>
+
+                    Gestión Inteligente de Viáticos
+
+                </h1>
+
+                <p>
+
+                    Plataforma para registrar solicitudes de viaje,
+                    automatizar procesos mediante n8n y almacenar
+                    información en PostgreSQL.
+
+                </p>
+
+            </div>
+
+            <div class="status-grid">
+
+                <div class="status-card">
+
+                    <div class="status-icon">
+
+                        <i class="fa-solid fa-gears"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>Automatización</h4>
+
+                        <small>n8n Workflow</small>
+
+                    </div>
+
+                </div>
+
+                <div class="status-card">
+
+                    <div class="status-icon">
+
+                        <i class="fa-solid fa-database"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>Base de Datos</h4>
+
+                        <small>PostgreSQL</small>
+
+                    </div>
+
+                </div>
+
+                <div class="status-card">
+
+                    <div class="status-icon">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>Notificaciones</h4>
+
+                        <small>Correo Automático</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- =======================
+            FORMULARIO
+        ======================== -->
+
+        <section class="content">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>
+
+                        Nueva Solicitud
+
+                    </h2>
+
+                    <p>
+
+                        Complete la información requerida para registrar
+                        una nueva solicitud de viáticos.
+
+                    </p>
+
+                </div>
+
+                <form id="formViaticos">
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Nombre Completo
+
+                        </label>
+
+                        <div class="input">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input
+                                id="nombre"
+                                type="text"
+                                placeholder="Ingrese su nombre"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Correo Electrónico
+
+                        </label>
+
+                        <div class="input">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input
+                                id="correo"
+                                type="email"
+                                placeholder="correo@empresa.com"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Destino
+
+                            </label>
+
+                            <div class="input">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                <select id="destino" required>
+
+                                    <option value="">Seleccionar</option>
+
+                                    <option value="Bogota">Bogotá</option>
+
+                                    <option value="Bucaramanga">Bucaramanga</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+
+                                Fecha del Viaje
+
+                            </label>
+
+                            <div class="input">
+
+                                <i class="fa-solid fa-calendar-days"></i>
+
+                                <input
+                                    id="fecha_viaje"
+                                    type="date"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Valor Solicitado
+
+                        </label>
+
+                        <div class="input">
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                            <input
+                                id="valor"
+                                type="text"
+                                placeholder="$ 0"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <button id="btnEnviar" type="submit">
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                        Registrar Solicitud
+
+                    </button>
+
+                    <div id="mensaje"></div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
